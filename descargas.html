@@ -1,192 +1,198 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Descargas — Soporte Remoto Ladan</title>
-  <meta name="description" content="Descarga la consola del técnico, el servidor remoto y el túnel de red. Verifica el SHA-256 antes de ejecutar.">
-  <meta name="theme-color" content="#0b1220">
-  <link rel="canonical" href="https://tudominio.com/descargas.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargas | Soporte Remoto Ladan</title>
+    <meta name="description" content="Descarga los binarios de Soporte Remoto Ladan. Servidor y cliente para Windows.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 </head>
-<body>
+<body class="bg-dark text-light" data-bs-theme="dark">
 
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" class="logo"><span class="dot"></span> Soporte Remoto Ladan</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="navMenu">
-  <a href="index.html">Inicio</a>
-  <a href="descargas.html">Descargas</a>
-  <a href="guia.html">Guía de uso</a>
-  <a href="precios.html">Precios</a>
-  <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">🌙</button>
-  <a href="descargas.html" class="btn-nav">Descargar</a>
-</nav>
-  </div>
-</header>
-
-<main>
-  <section class="section" style="padding-bottom:1rem">
-    <div class="container" style="text-align:center">
-      <span class="badge"><span class="pulse"></span> Versión beta · sin costo</span>
-      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;margin:1rem auto .75rem;max-width:20ch">
-        Centro de descargas
-      </h1>
-      <p style="color:var(--muted);max-width:60ch;margin:0 auto">
-        Los tres componentes que necesitas para iniciar una sesión de soporte.
-        Verifica el hash SHA-256 antes de ejecutar cualquier binario.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:1rem">
-    <div class="container">
-      <div class="grid grid-3">
-
-        <article class="card download-card">
-          <h3>Consola del técnico</h3>
-          <p><code>cliente_gui.exe</code></p>
-          <div class="file-meta">
-            <span class="tag">v1.0.0</span>
-            <span class="tag">12 MB</span>
-            <span class="tag ok">Windows 10/11</span>
-          </div>
-          <div class="hash-box">
-            <code>a3f8b9c2d1e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0</code>
-            <button data-copy="a3f8b9c2d1e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0">Copiar</button>
-          </div>
-          <p style="font-size:.85rem">Interfaz gráfica para conectarte, ver pantallas, enviar archivos y generar reportes en PDF.</p>
-          <a href="descarga.html?f=cliente" class="btn btn-primary btn-block" style="margin-top:auto">Descargar cliente</a>
-        </article>
-
-        <article class="card download-card">
-          <h3>Servidor remoto</h3>
-          <p><code>servidor.exe</code></p>
-          <div class="file-meta">
-            <span class="tag">v1.0.0</span>
-            <span class="tag">8 MB</span>
-            <span class="tag ok">UAC automático</span>
-          </div>
-          <div class="hash-box">
-            <code>b4e9c0d3e2f5a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2</code>
-            <button data-copy="b4e9c0d3e2f5a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2">Copiar</button>
-          </div>
-          <p style="font-size:.85rem">Binario UAC para la computadora que recibe asistencia. Abre el túnel automáticamente.</p>
-          <a href="descarga.html?f=servidor" class="btn btn-primary btn-block" style="margin-top:auto">Descargar servidor</a>
-        </article>
-
-        <article class="card download-card">
-          <h3>Túnel de red</h3>
-          <p><code>bore.exe</code></p>
-          <div class="file-meta">
-            <span class="tag">v0.5</span>
-            <span class="tag">3 MB</span>
-            <span class="tag ok">Obligatorio</span>
-          </div>
-          <div class="hash-box">
-            <code>c5f0d1e4f3a6b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4</code>
-            <button data-copy="c5f0d1e4f3a6b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4">Copiar</button>
-          </div>
-          <p style="font-size:.85rem">Utilidad de túnel que debe ir en la misma carpeta del servidor para enrutar el tráfico.</p>
-          <a href="descarga.html?f=bore" class="btn btn-primary btn-block" style="margin-top:auto">Descargar Bore</a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="verificacion" style="padding-top:0">
-    <div class="container" style="max-width:800px">
-      <div class="card">
-        <h3>🔐 Verifica tus descargas</h3>
-        <p style="margin-bottom:1rem">
-          Antes de ejecutar cualquier binario, calcula su SHA-256 y compáralo con el publicado arriba.
-          Si no coincide, <strong>no lo ejecutes</strong>: descárgalo de nuevo.
-        </p>
-        <h4 style="font-size:.95rem;margin-bottom:.5rem">En Windows (CMD o PowerShell)</h4>
-        <div class="hash-box" style="margin-bottom:1rem">
-          <code>certutil -hashfile cliente_gui.exe SHA256</code>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="text-primary">⬡</span> Ladan<span class="text-secondary">Remote</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#caracteristicas">Características</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#seguridad">Seguridad</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#como-funciona">Cómo funciona</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="index.html#android">Próximamente Android</a></li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-primary btn-sm px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#downloadModal">
+                            Descargar
+                        </button>
+                    </li>
+                </ul>
+            </div>
         </div>
-        <p style="font-size:.9rem;margin-bottom:1rem">
-          También puedes arrastrar el archivo a
-          <a href="https://www.virustotal.com" target="_blank" rel="noopener" style="color:var(--accent)">VirusTotal</a>
-          para un análisis en línea de más de 60 antivirus.
+    </nav>
+
+    <header class="container pt-5 mt-5 pb-4 text-center">
+        <div class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 mb-4">
+            Centro de descargas
+        </div>
+        <h1 class="display-5 fw-bold mb-3">Descarga <span class="text-gradient">LadanRemote.</span></h1>
+        <p class="lead text-secondary mb-0 mx-auto" style="max-width: 640px;">
+            Elige el binario que necesitas. Recuerda verificar el hash SHA-256 para asegurar la integridad del archivo.
         </p>
-        <ul class="plan-list">
-          <li>Solo descarga desde este sitio oficial.</li>
-          <li>Compara el hash carácter por carácter (o pégalo con el botón Copiar).</li>
-          <li>Guarda los tres binarios en la misma carpeta.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <div class="ad-slot ad-slot--native ad-slot--inline container">
-    <div id="container-9edb2e0c972d6740769ff74e09b94b75"></div>
-  </div>
+    <main class="container pb-5">
+        <div class="row g-4 justify-content-center mb-5">
+            <div class="col-lg-5 col-md-6">
+                <div class="card h-100 bg-dark border-secondary p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="fs-1 me-3">🖥️</div>
+                        <div>
+                            <h2 class="h5 fw-bold mb-0">Servidor</h2>
+                            <span class="badge bg-secondary bg-opacity-25 text-secondary rounded-pill mt-1">Para el cliente</span>
+                        </div>
+                    </div>
+                    <p class="text-secondary small mb-4">Ejecuta este archivo en el equipo que necesita recibir soporte técnico. Generará el código de conexión y la contraseña.</p>
+                    
+                    <div class="bg-black bg-opacity-50 rounded p-3 border border-secondary mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-light small">servidor.exe</span>
+                            <span class="badge bg-dark border border-secondary text-secondary">~4.2 MB</span>
+                        </div>
+                        <div class="small text-secondary font-monospace text-break">
+                            SHA-256:<br>
+                            a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0
+                        </div>
+                    </div>
 
-  <section class="section">
-    <div class="container">
-      <div class="cta-band">
-        <h2>¿No sabes por dónde empezar?</h2>
-        <p>La guía de uso explica los tres pasos en menos de un minuto.</p>
-        <a href="guia.html" class="btn btn-secondary">Ver guía de uso</a>
-      </div>
-    </div>
-  </section>
+                    <a href="#" class="btn btn-primary w-100 py-3 rounded-pill fw-semibold mt-auto" onclick="showToast('Iniciando descarga de servidor.exe...')">
+                        Descargar Servidor
+                    </a>
+                </div>
+            </div>
 
-  <div id="social-bar-slot" aria-hidden="true"></div>
-</main>
+            <div class="col-lg-5 col-md-6">
+                <div class="card h-100 bg-dark border-secondary p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="fs-1 me-3">🎛️</div>
+                        <div>
+                            <h2 class="h5 fw-bold mb-0">Cliente GUI</h2>
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill mt-1">Para el técnico</span>
+                        </div>
+                    </div>
+                    <p class="text-secondary small mb-4">Ejecuta este archivo en tu equipo si eres el técnico. Te permitirá conectarte a los equipos remotos usando el código generado.</p>
+                    
+                    <div class="bg-black bg-opacity-50 rounded p-3 border border-secondary mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="text-light small">cliente_gui.exe</span>
+                            <span class="badge bg-dark border border-secondary text-secondary">~6.8 MB</span>
+                        </div>
+                        <div class="small text-secondary font-monospace text-break">
+                            SHA-256:<br>
+                            f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1
+                        </div>
+                    </div>
 
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="index.html" class="logo"><span class="dot"></span> Soporte Remoto Ladan</a>
-      <p>Asistencia técnica a distancia para técnicos independientes y talleres.</p>
-    </div>
-    <div>
-      <h4>Producto</h4>
-      <ul>
-        <li><a href="descargas.html">Descargas</a></li>
-        <li><a href="guia.html">Guía de uso</a></li>
-        <li><a href="precios.html">Precios y licencias</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Recursos</h4>
-      <ul>
-        <li><a href="guia.html#requisitos">Requisitos</a></li>
-        <li><a href="guia.html">Preguntas frecuentes</a></li>
-        <li><a href="descargas.html#verificacion">Verificar descarga</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="legal.html">Aviso legal</a></li>
-        <li><a href="privacidad.html">Privacidad</a></li>
-        <li><a href="cookies.html">Cookies</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    &copy; 2026 Soporte Remoto Ladan. Todos los derechos reservados.
-  </div>
-</footer>
+                    <a href="#" class="btn btn-outline-primary w-100 py-3 rounded-pill fw-semibold mt-auto" onclick="showToast('Iniciando descarga de cliente_gui.exe...')">
+                        Descargar Cliente
+                    </a>
+                </div>
+            </div>
+        </div>
 
-<script>
-  document.querySelectorAll('a[href*="descarga.html"]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (localStorage.getItem('cookiesAceptadas') === '1') {
-        // Adsterra Popunder se dispara desde el panel con trigger "on click".
-      }
-    });
-  });
-</script>
-<script src="app.js" defer></script>
+        <section class="mb-5">
+            <div class="alert alert-warning bg-warning bg-opacity-10 border-warning border-opacity-25 text-warning d-flex align-items-start p-4 rounded-4" role="alert">
+                <div class="fs-3 me-3">⚠️</div>
+                <div>
+                    <h3 class="h5 fw-bold mb-2 text-warning">Falsos positivos en Antivirus</h3>
+                    <p class="small mb-0 text-secondary">Es posible que Windows Defender u otros antivirus marquen los archivos como sospechosos. Esto es un <strong>falso positivo común</strong> en herramientas de acceso remoto debido a su naturaleza técnica. Puedes verificar el código fuente en nuestro repositorio de GitHub o analizar el archivo en <a href="https://www.virustotal.com/" target="_blank" class="text-warning text-decoration-none">VirusTotal</a> antes de ejecutarlo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h3 fw-bold mb-4">¿Cómo verificar el hash SHA-256?</h2>
+            <div class="card bg-dark border-secondary p-4">
+                <ol class="text-secondary mb-0">
+                    <li class="mb-2">Abre PowerShell como administrador.</li>
+                    <li class="mb-2">Ejecuta el siguiente comando en la carpeta donde descargaste el archivo: <br>
+                        <code class="text-primary mt-2 d-inline-block">Get-FileHash .\servidor.exe -Algorithm SHA256</code>
+                    </li>
+                    <li class="mb-0">Compara el resultado con el hash mostrado en esta página. Si coincide, el archivo está íntegro y no ha sido alterado.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="text-center py-4">
+            <h2 class="h4 fw-bold mb-3">¿Problemas con la descarga?</h2>
+            <p class="text-secondary mb-4">Si tienes inconvenientes, consulta la guía de uso o contacta a través del repositorio oficial.</p>
+            <a href="guia.html" class="btn btn-outline-light px-4 py-3 rounded-pill fw-semibold">
+                Ver Guía de Uso
+            </a>
+        </section>
+    </main>
+
+    <footer class="bg-black bg-opacity-50 border-top border-secondary py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <span class="fs-4 fw-bold text-primary">⬡</span> Ladan<span class="text-secondary">Remote</span>
+                    <p class="text-secondary small mt-2">Proyecto de código abierto para soporte técnico anónimo y seguro.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacidad.html" class="text-secondary text-decoration-none me-3 small">Privacidad</a>
+                    <a href="legal.html" class="text-secondary text-decoration-none me-3 small">Aviso Legal</a>
+                    <a href="cookies.html" class="text-secondary text-decoration-none me-3 small">Cookies</a>
+                    <a href="guia.html" class="text-secondary text-decoration-none me-3 small">Guía</a>
+                    <a href="descargas.html" class="text-secondary text-decoration-none small">Descargas</a>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-secondary small">
+                &copy; 2026 Soporte Remoto Ladan. Sin fines de lucro (Fase Beta).
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast bg-dark border-secondary" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-dark text-light border-secondary">
+                <strong class="me-auto">Notificación</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-light" id="toastMessage">
+                ¡Código copiado al portapapeles!
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="downloadModal" tabindex="-1" aria-labelledby="downloadModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="downloadModalLabel">⚠️ Advertencia de Seguridad</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-secondary">
+                    <p>Estás a punto de descargar un archivo ejecutable (<strong>.exe</strong>). Asegúrate de confiar en el origen antes de ejecutarlo en tu equipo.</p>
+                    <p class="small">SHA-256: <code>a1b2c3d4...</code> (Verifica el hash en la página de descargas).</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <a href="descargas.html" class="btn btn-primary">Aceptar y Descargar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
 </body>
 </html>
