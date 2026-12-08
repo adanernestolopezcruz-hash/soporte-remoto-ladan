@@ -1,109 +1,43 @@
-// =========================================================
-// SOPORTE REMOTO LADAN — app.js
-// =========================================================
+const toastLiveExample = document.getElementById('liveToast');
+const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample);
+const toastMessage = document.getElementById('toastMessage');
 
-// --- Menú móvil accesible ---
-const menuToggle = document.getElementById('menuToggle');
-const navMenu = document.getElementById('navMenu');
-if (menuToggle && navMenu) {
-  menuToggle.addEventListener('click', () => {
-    const abierto = navMenu.classList.toggle('activo');
-    menuToggle.classList.toggle('abierto', abierto);
-    menuToggle.setAttribute('aria-expanded', String(abierto));
-  });
+function showToast(message, isError = false) {
+    toastMessage.textContent = message;
+    if (isError) {
+        toastLiveExample.classList.remove('border-secondary');
+        toastLiveExample.classList.add('border-danger');
+    } else {
+        toastLiveExample.classList.remove('border-danger');
+        toastLiveExample.classList.add('border-secondary');
+    }
+    toastBootstrap.show();
 }
 
-// --- Copiar hash SHA-256 al portapapeles ---
-document.querySelectorAll('[data-copy]').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy);
-      const original = btn.textContent;
-      btn.textContent = '¡Copiado!';
-      setTimeout(() => (btn.textContent = original), 1500);
-    } catch { /* silencioso */ }
-  });
-});
-
-// --- Banner de cookies + carga condicional de Adsterra ---
-(function () {
-  const ADS_SRC = 'https://biomanos.org/21/9edb2e0c972d6740769ff74e09b94b75';
-  const ADS_CONTAINER_ID = 'container-9edb2e0c972d6740769ff74e09b94b75';
-
-  function cargarAdsterra() {
-    if (document.querySelector('script[data-adsterra]')) return;
-    const s = document.createElement('script');
-    s.src = ADS_SRC;
-    s.async = true;
-    s.setAttribute('data-cfasync', 'false');
-    s.setAttribute('data-adsterra', '1');
-    document.body.appendChild(s);
-  }
-
-  let banner = document.getElementById('cookieBanner');
-  if (!banner) {
-    banner = document.createElement('div');
-    banner.id = 'cookieBanner';
-    banner.className = 'cookie-banner';
-    banner.hidden = true;
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Aviso de cookies');
-    banner.innerHTML = `
-      <span>Usamos cookies propias y de terceros (publicidad) para mejorar la experiencia. <a href="cookies.html">Más información</a>.</span>
-      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-        <button class="btn btn-secondary" data-rechazar>Rechazar</button>
-        <button class="btn btn-primary" data-aceptar>Aceptar</button>
-      </div>
-    `;
-    document.body.appendChild(banner);
-  }
-
-  const eleccion = localStorage.getItem('cookiesAceptadas');
-
-  if (eleccion === '1') {
-    banner.hidden = true;
-    cargarAdsterra();
-    return;
-  }
-  if (eleccion === '0') {
-    banner.hidden = true;
-    return;
-  }
-
-  banner.hidden = false;
-
-  banner.querySelector('[data-aceptar]')?.addEventListener('click', () => {
-    localStorage.setItem('cookiesAceptadas', '1');
-    banner.hidden = true;
-    cargarAdsterra();
-  });
-
-  banner.querySelector('[data-rechazar]')?.addEventListener('click', () => {
-    localStorage.setItem('cookiesAceptadas', '0');
-    banner.hidden = true;
-  });
-})();
-
-
-
-// --- Selector / Botón Modo Oscuro / Claro ---
-(function () {
-  const themeToggleBtn = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('theme');
-
-  // Aplicar tema guardado si existe
-  if (savedTheme === 'light') {
-    document.body.classList.add('light-theme');
-    if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
-  } else {
-    if (themeToggleBtn) themeToggleBtn.textContent = '🌙';
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light-theme');
-      themeToggleBtn.textContent = isLight ? '☀️' : '🌙';
-      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+function copyToClipboard(text) {
+    if (!navigator.clipboard) {
+        showToast('Tu navegador no soporta copiado automático', true);
+        return;
+    }
+    navigator.clipboard.writeText(text).then(() => {
+        showToast('¡Código copiado al portapapeles!');
+    }).catch(() => {
+        showToast('Error al copiar al portapapeles', true);
     });
-  }
-})();
+}
+
+const magneticBtn = document.getElementById('magnetic-btn');
+
+if (magneticBtn && window.matchMedia('(pointer: fine)').matches) {
+    magneticBtn.addEventListener('mousemove', (e) => {
+        const rect = magneticBtn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const strength = 0.3;
+        magneticBtn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+    });
+
+    magneticBtn.addEventListener('mouseleave', () => {
+        magneticBtn.style.transform = 'translate(0px, 0px)';
+    });
+}
